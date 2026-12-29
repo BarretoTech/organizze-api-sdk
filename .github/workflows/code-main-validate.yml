@@ -8,6 +8,12 @@ on:
 concurrency:
   group: main-deploy
 
+# proto and moon still ask ghcr.io/moonrepo for their own plugins, which refuses
+# everyone since the project became Titon (https://moonrepo.dev/blog/titon).
+env:
+  PROTO_BUILTIN_REGISTRY_NAMESPACE: titon
+  MOON_BUILTIN_REGISTRY_NAMESPACE: titon
+
 jobs:
   validate:
     name: Validate Code
@@ -18,7 +24,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
           cache: true
