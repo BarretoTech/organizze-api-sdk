@@ -10,6 +10,12 @@ concurrency:
   group: code-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+# proto and moon still ask ghcr.io/moonrepo for their own plugins, which refuses
+# everyone since the project became Titon (https://moonrepo.dev/blog/titon).
+env:
+  PROTO_BUILTIN_REGISTRY_NAMESPACE: titon
+  MOON_BUILTIN_REGISTRY_NAMESPACE: titon
+
 jobs:
   validate:
     name: Validate Code
@@ -26,7 +32,7 @@ jobs:
           version: v0.60.0
       - name: Check enterprise ADRs
         run: archgate check --strict
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
           cache: true
